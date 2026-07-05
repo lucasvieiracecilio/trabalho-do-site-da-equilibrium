@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equilibrium | Exames Pedidos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="logo-pill">
+        <img src="images/logo.png" alt="Equilibrium">
+    </div>
+    <nav class="main-nav">
+        <a href="index.html">HOME</a>
+        <a href="empresa.html">QUEM SOMOS</a>
+        <a href="exames.html">PÁGINA DE BUSCA</a>
+        <a href="contato.html">MEIO DE CONTATO</a>
+        <a href="pedidos.html">SEUS PEDIDOS</a>
+    </nav>
+</header>
+
+<section class="hero-inner" style="min-height:340px;">
+    <div class="hero-inner-top">
+        <span class="eyebrow-title">seus pedidos</span>
+
+    </div>
+    <div class="hero-inner-main">
+        <h1>exames pedidos</h1>
+    </div>
+</section>
+
+<section>
+    <div class="pedidos-grid">
+        <div class="pedidos-table">
+            <div class="pedidos-row header-row">
+                <span>exame</span>
+                <span>quantidade</span>
+                <span>preço</span>
+                <span>ação</span>
+            </div>
+            <div id="pedidos-list"></div>
+            <button class="pedidos-send" onclick="alert('Pedido enviado! Em breve entraremos em contato para confirmar os valores.')">ENVIAR</button>
+        </div>
+
+        <div class="pedidos-info">
+            <h3>informações!!!</h3>
+            <p>Os preços são definidos por contratos. Portanto, se deseja fazer um exame, primeiro entre em contato conosco para definir o valor. Obrigado pela compreensão.</p>
+        </div>
+    </div>
+</section> 
+
+<footer class="site-footer">
+    <div class="footer-brand">
+        <div class="logo-pill">
+            <img src="images/logo.png" alt="Equilibrium">
+        </div>
+        <a href="javascript:void(0)" class="footer-social">i</a>
+    </div>
+    <div class="footer-links">
+        <div>
+            <h5>Links</h5>
+            <ul>
+                <li><a href="empresa.html">Empresa</a></li>
+                <li><a href="index.html#diferenciais">Diferenciais</a></li>
+                <li><a href="seguranca.html">Segurança do Trabalho</a></li>
+                <li><a href="medicina.html">Medicina do Trabalho</a></li>
+            </ul>
+        </div>
+        <div>
+            <h5>&nbsp;</h5>
+            <ul>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="contato.html">Fale Conosco</a></li>
+                <li><a href="javascript:void(0)">Termos de Uso</a></li>
+                <li><a href="javascript:void(0)">Política de Privacidade</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<div class="footer-bottom">
+    <span>© 2026 Equilibrium Medicina</span>
+    <span>Desenvolvido por @lucas vieira cecilio</span>
+</div>
+
+<script>
+
+let pedidos = [
+    { nome: "audiometria", qtd: 1, preco: 0 },
+    { nome: "Acuidade visual", qtd: 2, preco: 0 },
+    { nome: "Clínico", qtd: 3, preco: 0 },
+    { nome: "Espirometria", qtd: 1, preco: 0 },
+    { nome: "Glicemia", qtd: 2, preco: 0 },
+];
+
+function render() {
+    const list = document.getElementById('pedidos-list');
+    list.innerHTML = '';
+    pedidos.forEach((p, i) => {
+        const row = document.createElement('div');
+        row.className = 'pedidos-row';
+        row.innerHTML = `
+            <span>${p.nome}</span>
+            <div class="qty-control">
+                <button onclick="changeQty(${i}, -1)">-</button>
+                <span>${p.qtd}</span>
+                <button onclick="changeQty(${i}, 1)">+</button>
+            </div>
+            <div class="price-box">${p.preco}</div>
+            <button class="trash-btn" onclick="removeItem(${i})">🗑</button>
+        `;
+        list.appendChild(row);
+    });
+    if (pedidos.length === 0) {
+        list.innerHTML = '<p style="padding:20px 0;color:#888;">Nenhum exame selecionado ainda.</p>';
+    }
+}
+
+function changeQty(index, delta) {
+    pedidos[index].qtd = Math.max(1, pedidos[index].qtd + delta);
+    render();
+}
+
+function removeItem(index) {
+    pedidos.splice(index, 1);
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
